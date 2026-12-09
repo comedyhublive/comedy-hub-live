@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T18:04:04.706Z",
+  "updated": "2026-12-09T11:00:02.572Z",
   "channel": "comedyhub",
   "shows": {
     "chirping-bird": {
@@ -9,16 +9,16 @@
       "duration": "1:23:47"
     },
     "kapfer": {
-      "url": "https://www.twitch.tv/videos/2946734524",
+      "url": "https://www.twitch.tv/videos/2953447036",
       "title": "Anthony Kapfer's Digital Something Show!",
-      "created_at": "2026-12-02T02:06:05Z",
-      "duration": "27:02"
+      "created_at": "2026-12-09T02:01:23Z",
+      "duration": "32:09"
     },
     "fb4tb": {
-      "url": "https://www.twitch.tv/videos/2946801563",
-      "title": "fb4tb LIVE",
-      "created_at": "2026-12-02T03:33:14Z",
-      "duration": "1:29:53"
+      "url": "https://www.twitch.tv/videos/2953515355",
+      "title": "Fb4tB LIVE!!",
+      "created_at": "2026-12-09T03:30:59Z",
+      "duration": "1:31:20"
     },
     "jackie-mo": {
       "url": "https://www.twitch.tv/videos/2948501109",
