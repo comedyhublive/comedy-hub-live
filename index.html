@@ -490,7 +490,7 @@
                 <div class="flex flex-col md:flex-row">
                     <!-- Flyer Image -->
                     <div class="w-full md:w-2/5 border-b md:border-b-0 md:border-r border-white/10">
-                        <img src="Sammy Hour Generic.png" alt="Sammy Does an Hour w/ Sammy Obeid Flyer" width="1080" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <img src="show-sammy-retires.jpg" alt="Sammy Retires From The Hour flyer" width="1080" height="1080" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     </div>
                     
                     <!-- Event Details -->
@@ -505,7 +505,7 @@
                             </span>
                             
                             <h3 class="text-3xl md:text-5xl font-display font-black text-white mb-2 uppercase drop-shadow-[0_0_10px_rgba(0,240,255,0.3)]">
-                                Sammy Does<br>An Hour
+                                Sammy Retires<br>From The Hour
                             </h3>
                             <div class="text-xl text-cyber-teal font-medium mb-6 flex items-center gap-2">
                                 w/ Sammy Obeid
@@ -517,7 +517,7 @@
                             <div class="flex flex-col gap-2 mb-6">
                                 <div class="flex items-center gap-2 text-white font-bold">
                                     <i data-lucide="calendar" class="w-5 h-5 text-cyber-gold"></i>
-                                    New Date Will Be Announced Soon
+                                    Thursday, December 10 &middot; 6 PM PT / 9 PM ET
                                 </div>
                                 <p class="text-gray-400 text-sm max-w-lg">
                                     Sammy tries out all of his new material before taking it on the road. Catch the fresh bits first on Twitch or join the interactive Zoom audience!
@@ -785,6 +785,30 @@
 
         const scheduleData = [
             {
+                // ---- NEW YEAR'S EVE SPECIAL - one-off, 2026-12-31 ----
+                // Zoom link lives in Firestore private/zoomLinks, field 'nye-2026'.
+                day: 'THU', dayIndex: 4, hour: 19, minute: 0, durationMins: 120,
+                freq: 'once', date: '2026-12-31', special: true,
+                accent: 'orange', badge: "New Year's Eve", badgeIcon: 'party-popper',
+                image: 'show-nye-2026.jpg',
+                id: 'nye-2026',
+                title: "Kelly & Desir\u00e9e's Rockin' Virtual NYE",
+                tagline: 'Buh-byeeee, 2026!',
+                showSocials: [],
+                hostLine: 'Hosted by Kelly Zemnickis & Desir\u00e9e Walsh',   // Up Next card
+                hosts: [
+                    { name: 'Hosted by Kelly Zemnickis', url: 'https://www.instagram.com/thelatvianfoodie/' },
+                    { name: '& Desir\u00e9e Walsh', url: 'https://www.instagram.com/desiree.lisa.walsh_/' },
+                    { name: 'Featuring Will Purpura' },
+                    { name: 'Jackie Monahan', url: 'https://www.instagram.com/jackiemonahan/' },
+                    { name: 'Olivia Witt' },
+                    { name: 'Adam Gabel' },
+                    { name: 'Alan Shain' }
+                ],
+                desc: 'Say goodbye to 2026 with Kelly, Desir\u00e9e and five comics. Join the live Zoom audience or watch on Twitch.',
+                type: 'zoom'
+            },
+            {
                 // ---- JACKIE MONAHAN: TRIGGER WARNING - one-off, 2026-11-08 ----
                 // After it airs, add a `replay` block (like the Halloween entry
                 // below) to keep the card up with the Twitch replay.
@@ -835,11 +859,11 @@
                 // No date yet: freq 'tba'. When one is set, change to
                 //   freq: 'once', date: 'YYYY-MM-DD'   (and day/dayIndex/hour)
                 // and update the date line on Sammy's card in the HTML above.
-                day: 'FRI', dayIndex: 5, hour: 19, minute: 0, durationMins: 90,
-                freq: 'tba', special: 'static',
-                image: 'Sammy Hour Generic.png',
+                day: 'THU', dayIndex: 4, hour: 18, minute: 0, durationMins: 120,
+                freq: 'once', date: '2026-12-10', special: 'static',
+                image: 'show-sammy-retires.jpg',
                 id: 'sammy',
-                title: 'Sammy Does An Hour w/ Sammy Obeid',
+                title: 'Sammy Retires From The Hour',
                 showSocials: [],
                 hosts: [
                     { name: 'Sammy Obeid', url: 'https://www.instagram.com/sammyobeid/' }
@@ -1849,7 +1873,7 @@
                 ? upNextTwitch
                 : zoomButton(next.show, 'big') + upNextTwitch;
 
-            const hostLine = (next.show.hosts || []).map(h => h.name).join(' ');
+            const hostLine = next.show.hostLine || (next.show.hosts || []).map(h => h.name).join(' ');
 
             el.innerHTML =
                 '<div class="bg-gradient-to-r from-cyber-teal/10 to-cyber-purple/10 border ' + ring + ' rounded-lg overflow-hidden shadow-[0_0_30px_rgba(0,240,255,0.12)]">' +
@@ -2247,13 +2271,15 @@
                     ? '<span class="inline-flex items-center gap-2"><span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-400"></span></span>HAPPENING NOW</span>'
                     : 'STARTS IN ' + countdownText(start - now).toUpperCase();
 
-                const lineup = (show.hosts || []).map(h =>
-                    '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer" ' +
+                const lineup = (show.hosts || []).map(h => !h.url
+                    ? '<span>' + h.name + '</span>'
+                    : '<a href="' + h.url + '" target="_blank" rel="noopener noreferrer" ' +
                     'class="inline-flex items-center gap-1.5 hover:text-white transition-colors">' +
                     h.name +
                     '<img src="ig-icon.png" alt="" width="18" height="18" loading="lazy" class="w-[18px] h-[18px] rounded">' +
                     '</a>'
-                ).join('<span class="text-orange-500/50 mx-2">&bull;</span>');
+                ).reduce((out, html, i) => out + (i === 0 ? ''
+                    : (show.hosts[i].name.startsWith('&') ? ' ' : '<span class="text-orange-500/50 mx-2">&bull;</span>')) + html, '');
 
                 return themed('' +
                 '<div id="show-' + show.id + '" class="mb-12 scroll-mt-28 bg-gradient-to-br from-orange-500/10 via-cyber-charcoal to-cyber-purple/20 border border-orange-500/50 rounded-lg overflow-hidden shadow-[0_0_30px_rgba(249,115,22,0.18)] reveal-on-scroll is-visible">' +
