@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T21:24:40.158Z",
+  "updated": "2026-12-21T05:13:36.432Z",
   "channel": "comedyhub",
   "shows": {
     "chirping-bird": {
@@ -45,10 +45,10 @@
       "duration": "1:25:14"
     },
     "ko-sunday": {
-      "url": "https://www.twitch.tv/videos/2958267226",
-      "title": "KO Comedy Sunday",
-      "created_at": "2026-12-14T03:00:32Z",
-      "duration": "1:13:25"
+      "url": "https://www.twitch.tv/videos/2964620292",
+      "title": "KO Sunday",
+      "created_at": "2026-12-21T03:02:37Z",
+      "duration": "1:05:26"
     }
   }
 }
